@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[你的名字] · 金融售前解决方案工程师 · 候选人</title>
+<meta name="description" content="金融工程 × 数据科学 × 讲解能力：把高性能时序数据库讲清楚，让量化团队真正用起来。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23257de0'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('theme');var t=(q==='dark'||q==='light')?q:localStorage.getItem('pf-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f7f9;--surface:#ffffff;--surface-2:#f1f3f6;--border:#e3e6eb;
+  --text:#191919;--text-2:#5c636d;--text-3:#878d96;
+  --accent:#257de0;--accent-soft:#e8f1fc;--accent-ink:#1757ac;
+  --s1:#257de0;--s2:#f47230;--good:#0a7d32;--good-soft:#e6f4ea;--warn-soft:#fff6e0;--warn-ink:#8a5a00;
+  --grid:#e9ecf0;--axis:#c9ced6;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --radius:16px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111214;--surface:#191a1c;--surface-2:#222327;--border:#2f3136;
+  --text:#efefef;--text-2:#a5abb3;--text-3:#7c828a;
+  --accent:#338ced;--accent-soft:#15263b;--accent-ink:#84b9f3;
+  --s1:#338ced;--s2:#e76624;--good:#3fbf62;--good-soft:#14281b;--warn-soft:#2e2510;--warn-ink:#f2c25c;
+  --grid:#26282c;--axis:#3b3e44;--shadow:none;
+
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:40px 0;scroll-margin-top:56px}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:28px;letter-spacing:-.01em}
+.sub{color:var(--text-2);margin:6px 0 18px;max-width:720px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.brand{font-weight:700;white-space:nowrap;color:var(--text)}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--text-2);padding:6px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
+.nav a:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
+.nav a.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.tools{display:flex;gap:6px}
+.iconbtn{border:1px solid var(--border);background:var(--surface);border-radius:10px;height:34px;min-width:34px;padding:0 10px;cursor:pointer;font-size:13px;font-weight:600}
+.iconbtn:hover{border-color:var(--accent)}
+
+/* hero */
+.hero{padding-top:48px;padding-bottom:8px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:15px;margin:0 0 10px}
+.hero h1{font-size:46px;letter-spacing:-.02em}
+.tagline{font-size:19px;color:var(--text-2);max-width:760px;margin:12px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.chip{background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);padding:4px 12px;border-radius:999px;font-size:13px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:11px 18px;font-weight:600;font-size:15px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn:hover{text-decoration:none;filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.stat{padding:18px 20px}
+.stat b{display:block;font-size:26px;letter-spacing:-.01em}
+.stat span{color:var(--text-2);font-size:14px}
+
+/* section rhythm */
+
+/* why: JD map */
+.jhead{display:grid;grid-template-columns:minmax(0,.9fr) 56px minmax(0,1.6fr);font-size:12.5px;font-weight:700;color:var(--text-3);letter-spacing:.06em;margin-bottom:8px}
+.jhead span:last-child{grid-column:3}
+.jdmap{display:grid;gap:12px}
+.jrow{display:grid;grid-template-columns:minmax(0,.9fr) 56px minmax(0,1.6fr);align-items:stretch}
+.jreq{border:1px dashed var(--axis);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--text);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.jreq small{font-size:11.5px;font-weight:700;color:var(--text-3);letter-spacing:.06em}
+.jlink{position:relative;display:grid;place-items:center}
+.jlink::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--accent);opacity:.35}
+.jlink b{position:relative;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px var(--bg)}
+.jlink .ico{width:15px;height:15px}
+.jme{padding:14px 18px}
+.jme h3{font-size:16.5px;margin-bottom:8px}
+.proofs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.proofs li{background:var(--accent-soft);color:var(--accent-ink);font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.jme p{margin:0;color:var(--text-2);font-size:14px}
+.ico{width:20px;height:20px;flex:0 0 auto}
+
+/* deck */
+.deck{overflow:hidden;display:flex;flex-direction:column;border-color:color-mix(in srgb,var(--accent) 35%,var(--border));box-shadow:0 2px 4px rgba(16,24,40,.04),0 18px 48px rgba(37,125,224,.14)}
+:root[data-theme="dark"] .deck{box-shadow:0 18px 48px rgba(0,0,0,.45),0 0 0 1px rgba(51,140,237,.18)}
+.deckbar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.deckbar .dt{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deckbar .sp{flex:1}
+.counter{font-variant-numeric:tabular-nums;color:var(--text-2);font-size:13px;white-space:nowrap}
+.slide{padding:28px 36px;min-height:460px;flex:1;outline:none}
+.kicker{color:var(--accent);font-weight:600;font-size:14px;margin-bottom:6px}
+.slide h3{font-size:28px;margin-bottom:24px;letter-spacing:-.01em}
+.dots{display:flex;gap:6px;justify-content:center;padding:14px;border-top:1px solid var(--border)}
+.dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--axis);cursor:pointer}
+.dot.on{background:var(--accent);width:22px;border-radius:4px}
+.deck.presenting{position:fixed;inset:0;z-index:100;border-radius:0;border:0}
+.deck.presenting .slide{padding:5vh 6vw}
+.deck.presenting .slide h3{font-size:clamp(28px,3.2vw,44px)}
+.deck.presenting .slide{font-size:clamp(16px,1.35vw,21px)}
+.s-title{display:flex;flex-direction:column;justify-content:center;min-height:420px}
+.s-title h3{font-size:42px!important;max-width:820px}
+.s-title .stsub{font-size:20px;color:var(--text-2);margin:-8px 0 32px}
+.disclaimer{align-self:flex-start;display:flex;gap:8px;align-items:flex-start;background:var(--warn-soft);color:var(--warn-ink);border:1px solid color-mix(in srgb,var(--warn-ink) 28%,transparent);border-radius:12px;padding:10px 14px;font-size:14.5px;font-weight:600;line-height:1.5;max-width:720px}
+.note{font-size:13px;color:var(--text-3)}
+.blist{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.blist li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.blist li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--accent);margin-top:10px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.pcard{background:var(--surface-2);border-radius:14px;padding:18px}
+.pcard b{display:block;font-size:17px;margin-bottom:6px}
+.pcard span{color:var(--text-2);font-size:14.5px}
+.bigstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bstat{background:var(--surface-2);border-radius:14px;padding:20px 22px;border-left:4px solid var(--accent)}
+.bstat .bv{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.bstat .bu{font-size:14px;color:var(--text-2);font-weight:600;margin-left:6px}
+.bstat p{margin:6px 0 0;color:var(--text-2);font-size:14.5px}
+.picon{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;margin-bottom:12px}
+.flow{display:grid;grid-template-columns:minmax(0,190px) 26px minmax(0,1fr);align-items:center}
+.fnode{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;min-width:0}
+.fnode b{display:block;font-size:15px;margin-bottom:2px}
+.fnode span{font-size:13px;color:var(--text-2)}
+.fnode .ico{color:var(--accent);margin-bottom:6px}
+.fnode.out{border:1.5px solid var(--accent);background:var(--surface)}
+.expr{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:12.5px;background:var(--accent-soft);color:var(--accent-ink);padding:2px 8px;border-radius:6px}
+.fstub{height:2px;background:var(--axis)}
+.lanes{border-left:2px solid var(--axis);display:grid;gap:16px;padding:4px 0}
+.lane{display:flex;align-items:center;min-width:0}
+.ltag{flex:0 0 auto;writing-mode:vertical-rl;font-size:12px;font-weight:700;color:var(--text-3);letter-spacing:.1em;margin:0 6px}
+.fa{flex:0 0 30px;height:2px;background:var(--axis);position:relative}
+.fa::after{content:"";position:absolute;right:-1px;top:-4px;border-style:solid;border-width:5px 0 5px 7px;border-color:transparent transparent transparent var(--axis)}
+.lane .fnode{flex:1}
+.callout{margin-top:22px;background:var(--accent-soft);color:var(--accent-ink);border-radius:12px;padding:14px 18px;font-weight:600}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col{background:var(--surface-2);border-radius:14px;padding:18px}
+.col b{display:block;margin-bottom:10px}
+.col ul{margin:0;padding-left:18px;color:var(--text-2);font-size:14.5px;display:grid;gap:6px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;counter-reset:st}
+.step{flex:1 1 150px;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14.5px;counter-increment:st}
+.step::before{content:counter(st);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;margin-right:8px}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-bottom:10px;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 12px;cursor:pointer;font-size:13px;color:var(--text-2)}
+.seg button.on{background:var(--accent);color:#fff}
+.ctl{display:flex;align-items:center;gap:8px;color:var(--text-2)}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;min-width:58px}
+input[type=range]{accent-color:var(--accent);width:140px}
+.status{font-size:13.5px;min-height:24px;margin-top:6px;color:var(--text-2)}
+.status.ok{color:var(--good)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--text-2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--text-3);font-size:11px;font-family:var(--font)}
+.chart text.mk{fill:var(--text-2);font-size:11.5px;font-weight:600}
+.chart .pulse{animation:pulse 1s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+.chart .flash{animation:flash 1.4s ease-out 2}
+@keyframes flash{0%{stroke-width:6;opacity:.5}100%{stroke-width:2;opacity:1}}
+.codebox{background:#0f1115;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid #23262d}
+.tabs button{border:0;background:transparent;color:#8b919a;padding:10px 14px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:#fff;box-shadow:inset 0 -2px 0 var(--accent)}
+pre{margin:0;padding:16px;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#e6e6e6;max-height:420px}
+pre .c{color:#7f8792}
+pre .w{color:#ffb86b;font-weight:700}
+.codenote{font-size:12px;color:#8b919a;padding:8px 16px;border-top:1px solid #23262d}
+
+/* bench */
+.banner{border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.banner.warn{background:var(--warn-soft);color:var(--warn-ink)}
+.brow{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--grid)}
+.brow:last-child{border-bottom:0}
+.bname{font-size:14.5px}
+.bname small{display:block;color:var(--good);font-weight:600;font-size:12.5px}
+.bars{display:grid;gap:2px}
+.bline{display:flex;align-items:center;gap:8px;height:22px;font-size:12.5px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.bar{height:14px;border-radius:0 4px 4px 0;min-width:3px;cursor:default}
+.bmeta{font-size:12.5px;color:var(--text-3);margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--grid)}
+th{color:var(--text-2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pend{display:inline-block;font-size:12.5px;font-weight:600;color:var(--text-2);background:var(--surface-2);border:1px dashed var(--axis);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;font-size:13px;padding:0}
+
+
+/* experience */
+/* timeline */
+.tl{display:grid}
+.tl-row{display:grid;grid-template-columns:132px 32px minmax(0,1fr);align-items:start}
+.tl-per{text-align:right;color:var(--text-3);font-size:13.5px;font-variant-numeric:tabular-nums;padding-top:19px;line-height:1.4}
+.tl-rail{position:relative;align-self:stretch}
+.tl-rail::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-row:first-child .tl-rail::before{top:24px}
+.tl-row:last-child .tl-rail::before{bottom:auto;height:24px}
+.tl-dot{position:absolute;left:9px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl-row.edu .tl-dot{background:var(--bg);border:3px solid var(--accent)}
+.tl-row.gap .tl-dot{width:12px;height:12px;left:10px;top:19px;background:var(--accent);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent),0 0 0 9px var(--bg)}
+.tl-row.gap .tl-rail::before{background:repeating-linear-gradient(to bottom,var(--axis) 0 5px,transparent 5px 10px)}
+.tl-card{padding:14px 18px;margin:0 0 12px 4px}
+.tl-row:last-child .tl-card{margin-bottom:0}
+.tl-card .per-m{display:none;color:var(--text-3);font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:2px}
+.tl-card h3{font-size:16.5px}
+.tl-card .org{color:var(--text-2);font-size:14.5px;margin:2px 0 6px}
+.tl-card ul{margin:0;padding-left:18px;color:var(--text-2);font-size:14.5px;display:grid;gap:3px}
+.tl-row.gap .badge,.tl-row.edu .badge{background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.tl-card ul.caps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.tl-card .caps li{font-size:12px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);padding:2px 9px;border-radius:6px}
+.tl-row.edu .tl-card{background:var(--surface-2);box-shadow:none}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);margin-left:8px;vertical-align:2px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.skill{padding:20px}
+.skill h3{font-size:15px;color:var(--text-2);margin-bottom:12px;font-weight:600}
+.skill .chips{margin:0}
+.contact{padding:36px;text-align:center}
+.contact .ctas{justify-content:center;margin-top:20px}
+footer{padding:16px 0 32px;color:var(--text-3);font-size:13px;text-align:center}
+/* contact card modal */
+.modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,12,16,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal.on{display:flex}
+.vcard{position:relative;width:100%;max-width:380px;max-height:calc(100vh - 40px);overflow:auto;padding:28px 24px 22px;text-align:center;animation:pop .16s ease-out}
+@keyframes pop{from{transform:translateY(8px) scale(.98)}to{transform:none}}
+.vclose{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:var(--surface-2);cursor:pointer;font-size:18px;line-height:1;color:var(--text-2)}
+.avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;box-shadow:0 0 0 4px var(--accent-soft)}
+.avatar.ini{display:grid;place-items:center;background:var(--accent);color:#fff;font-size:34px;font-weight:700}
+.vcard h3{font-size:21px}
+.vcard .vt{color:var(--text-2);font-size:14px;margin:2px 0 18px}
+.vrow{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px;border-radius:12px;background:var(--surface-2);margin-bottom:8px}
+.vrow .k{color:var(--text-3);font-size:12.5px;min-width:52px}
+.vrow .v{flex:1;min-width:0;font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.vrow button{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:3px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.vrow button.ok{border-color:var(--good);color:var(--good)}
+.qrs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+.qrs figure{margin:0}
+.qrs img,.qrs .qrph{width:148px;height:148px;object-fit:contain;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--border);display:block}
+.qrs .qrph{display:grid;place-items:center;background:var(--surface-2);border-style:dashed;color:var(--text-3);font-size:12.5px;padding:12px;text-align:center}
+.qrs figcaption{font-size:12.5px;color:var(--text-2);margin-top:6px}
+.vhint{font-size:12.5px;color:var(--text-3);margin-top:12px}
+.tip{position:fixed;pointer-events:none;z-index:200;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.14);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;opacity:0;transition:opacity .08s;max-width:240px}
+.tip.on{opacity:1}
+.tip i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tip .tv{font-variant-numeric:tabular-nums;font-weight:600;margin-left:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:900px){
+  .demo{grid-template-columns:1fr}
+  .jhead{display:none}
+  .jrow{grid-template-columns:1fr}
+  .jlink{height:30px}
+  .jlink::before{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .flow{grid-template-columns:1fr;gap:0}
+  .fstub{width:2px;height:16px;margin-left:24px}
+  .lanes{border-left:0;padding:0;gap:14px}
+  .lane{flex-direction:column;align-items:stretch;border-left:2px solid var(--axis);margin-left:24px;padding-left:12px}
+  .ltag{writing-mode:horizontal-tb;margin:0 0 6px}
+  .fa{flex:0 0 16px;width:2px;height:16px;margin-left:22px}
+  .fa::after{right:-4px;top:auto;bottom:-1px;border-width:7px 5px 0 5px;border-color:var(--axis) transparent transparent transparent}
+  .cols3{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  section{padding:28px 0}
+  .hero{padding-top:32px;padding-bottom:4px}
+  .hero h1{font-size:34px}
+  .tagline{font-size:17px}
+  h2{font-size:24px}
+  .nav{display:none}
+  .slide{padding:24px 18px;min-height:440px}
+  .slide h3{font-size:22px}
+  .s-title h3{font-size:30px!important}
+  .deckbar .dt{display:none}
+  .brow{grid-template-columns:1fr;gap:6px}
+  .bigstats{grid-template-columns:1fr}
+  .bstat .bv{font-size:19px}
+  .tl-row{grid-template-columns:24px minmax(0,1fr)}
+  .tl-per{display:none}
+  .tl-rail::before{left:7px}
+  .tl-dot{left:1px}
+  .tl-row.gap .tl-dot{left:-1px}
+  .tl-card .per-m{display:block}
+  .stat b{font-size:22px}
+  .contact{padding:26px 18px}
+}
+@media print{.topbar,.deckbar,.dots,.tools{display:none}section{padding:24px 0}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transform:none;transition:opacity .2s}.chart .pulse,.chart .flash{animation:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#top" id="brand"></a>
+  <nav class="nav" id="nav"></nav>
+  <div class="tools">
+    <button class="iconbtn" id="langBtn" type="button"></button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="theme">◐</button>
+  </div>
+</div></header>
+<main id="top">
+  <div class="wrap hero" id="hero"></div>
+  <section id="why"><div class="wrap" id="whyBox"></div></section>
+  <section id="roadshow"><div class="wrap" id="rsBox"></div></section>
+  <section id="experience"><div class="wrap" id="expBox"></div></section>
+  <section id="contact"><div class="wrap" id="contactBox"></div></section>
+</main>
+<footer><div class="wrap" id="footBox"></div></footer>
+<div class="modal" id="cardModal" role="dialog" aria-modal="true"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>window.__DATA__ = {"profile": {"name": {"zh": "[你的名字]", "en": "[Your Name]"}, "title": {"zh": "金融售前解决方案工程师 · 候选人", "en": "Pre-sales Solutions Engineer, Finance · Candidate"}, "tagline": {"zh": "金融工程 × 数据科学 × 讲解能力：把高性能时序数据库讲清楚，让量化团队真正用起来。", "en": "Financial engineering × data science × teaching: making high-performance time-series infrastructure clear to quant teams, and getting it adopted."}, "email": "your.email@example.com", "wechat_qr": "", "avatar": "", "resume_url": "", "stats": [{"value": {"zh": "6 年", "en": "6 yrs"}, "label": {"zh": "金融与数据领域工作经历", "en": "in finance & data roles"}}, {"value": {"zh": "QS Top 30", "en": "QS Top 30"}, "label": {"zh": "数据科学硕士", "en": "M.S. in Data Science"}}, {"value": {"zh": "最佳讲师", "en": "Top-rated"}, "label": {"zh": "数学竞赛机构评选", "en": "instructor at a math-competition school"}}, {"value": {"zh": "3 类", "en": "3 kinds"}, "label": {"zh": "数据质量 · 分析 · 算法岗位经历", "en": "of data roles: quality, analytics, algorithms"}}], "why": [{"title": {"zh": "技术可信度", "en": "Technical credibility"}, "body": {"zh": "做过数据质量工程师、数据分析师、算法工程师，熟练使用 Python 与多种 SQL，理解数据链路从入库、校验到建模的全过程，能和量化工程师说同一种语言。", "en": "Worked as a data-quality engineer, data analyst and algorithm engineer. Fluent in Python and several SQL dialects; understands the full data pipeline from ingestion and validation to modeling."}, "jd": {"zh": "编程基础 · 数据库", "en": "Programming · Databases"}, "req": {"zh": "良好的编程基础，至少一门编程语言、一种数据库", "en": "Solid programming: at least one language and one database"}, "proof": [{"zh": "Python · 多种 SQL", "en": "Python · several SQL dialects"}, {"zh": "数据质量 / 分析 / 算法三类岗位", "en": "Data quality, analytics & algorithm roles"}, {"zh": "DolphinDB 社区版实践", "en": "Hands-on DolphinDB CE"}]}, {"title": {"zh": "金融与量化理解", "en": "Finance & quant literacy"}, "body": {"zh": "金融工程本科（辅修法律），在互联网金融行业工作 3 年 [补充：具体业务，如信贷风控 / 数据分析]；熟悉因子研究与回测的基本流程。", "en": "B.S. in Financial Engineering (minor in Law) and 3 years in online finance [add: e.g. credit-risk analytics]. Familiar with factor research and backtesting."}, "jd": {"zh": "金融背景 · FICC / 风控 / 量化", "en": "Finance · FICC / Risk / Quant"}, "req": {"zh": "金融 / 计算机 / 数学 / 统计专业；FICC、风控、量化经验优先", "en": "Finance / CS / math / stats degree; FICC, risk or quant a plus"}, "proof": [{"zh": "金融工程本科（辅修法律）", "en": "B.S. Financial Engineering, minor in Law"}, {"zh": "数据科学硕士 · QS Top 30", "en": "M.S. Data Science · QS Top 30"}, {"zh": "互联网金融 3 年", "en": "3 years in online finance"}]}, {"title": {"zh": "把复杂讲清楚", "en": "Making the complex clear"}, "body": {"zh": "兼职讲授美国数学竞赛课程，被机构评为最佳讲师，学生与家长满意度高。擅长根据听众调整讲法，这正是路演、技术交流和客户培训的核心能力。", "en": "Taught US math-competition courses part-time and was named the school's top-rated instructor. Adapts explanations to the audience, the core skill behind roadshows, technical sessions and training."}, "jd": {"zh": "路演 · 技术交流 · 培训", "en": "Roadshows · Tech sessions · Training"}, "req": {"zh": "需求沟通、路演、技术交流与培训；沟通表达能力优秀", "en": "Discovery, roadshows, technical sessions and training; excellent communication"}, "proof": [{"zh": "机构评选最佳讲师", "en": "Top-rated instructor"}, {"zh": "学生与家长满意度高", "en": "High student & parent satisfaction"}, {"zh": "跨年龄段沟通", "en": "Audiences of all ages"}]}, {"title": {"zh": "POC 与验证思维", "en": "POC & verification mindset"}, "body": {"zh": "数据质量工程背景让我习惯先定义指标和验收标准，再设计功能、性能、对比测试，用可复现的数据给出结论。本页的路演 Demo 就是一次迷你 POC。", "en": "A data-quality background means defining metrics and acceptance criteria first, then designing functional, performance and comparison tests with reproducible results. The demo below is a mini POC."}, "jd": {"zh": "POC 测试 · 方案编写", "en": "POC testing · Solution docs"}, "req": {"zh": "推动 POC：功能、性能、同类产品对比测试；编写技术方案", "en": "Drive POCs: functional, performance and competitive tests; write solutions"}, "proof": [{"zh": "数据质量工程背景", "en": "Data-quality engineering"}, {"zh": "验收标准先行", "en": "Acceptance criteria first"}, {"zh": "本页 Demo 即迷你 POC", "en": "This page's demo is a mini POC"}]}], "experience": [{"kind": "gap", "period": {"zh": "[20XX] – 至今", "en": "[20XX] – Present"}, "role": {"zh": "主动转型期：面向人的能力训练", "en": "Deliberate transition: people-facing skills"}, "caps": [{"zh": "讲解与培训", "en": "Teaching & training"}, {"zh": "客户沟通", "en": "Client communication"}, {"zh": "获客与运营", "en": "Acquisition & operations"}], "org": {"zh": "数学竞赛讲师（兼职）· 小微创业尝试", "en": "Math-competition instructor (part-time) · Small-business venture"}, "points": [{"zh": "大模型浪潮初期，在一线判断纯技术执行的价值将被压缩，主动训练沟通、讲解与商业能力", "en": "Saw early, from the front line, that LLMs would compress the value of pure technical execution; deliberately built communication, teaching and business skills"}, {"zh": "数学竞赛讲师：被机构评为最佳讲师，学生与家长满意度高", "en": "Math-competition instructor: named the school's top-rated instructor, with high student and parent satisfaction"}, {"zh": "小微创业：亲身验证获客与运营的难度，发现问题后及时止损，亏损控制在很小范围", "en": "Small-business venture: learned first-hand how hard customer acquisition is; stopped early and kept losses small"}, {"zh": "[补充：期间系统学习的内容，如大模型应用、DolphinDB 社区版实践]", "en": "[Add: what you studied, e.g. LLM applications, hands-on DolphinDB Community Edition]"}]}, {"period": {"zh": "[20XX – 20XX]", "en": "[20XX – 20XX]"}, "role": {"zh": "算法工程师", "en": "Algorithm Engineer"}, "caps": [{"zh": "建模", "en": "Modeling"}, {"zh": "性能优化", "en": "Performance tuning"}], "org": {"zh": "[某地图相关创业公司]", "en": "[Mapping-tech startup]"}, "points": [{"zh": "[项目与成果，如：负责 XX 算法，在 XX 指标上提升 X%]", "en": "[Project & result, e.g. built XX, improved XX by X%]"}]}, {"period": {"zh": "[20XX – 20XX]", "en": "[20XX – 20XX]"}, "role": {"zh": "数据分析师", "en": "Data Analyst"}, "caps": [{"zh": "业务分析", "en": "Business analysis"}, {"zh": "需求沟通", "en": "Requirements"}], "org": {"zh": "[某新零售公司]", "en": "[New-retail company]"}, "points": [{"zh": "[项目与成果，如：搭建 XX 分析体系，支持 XX 决策]", "en": "[Project & result]"}]}, {"period": {"zh": "[20XX – 20XX]", "en": "[20XX – 20XX]"}, "role": {"zh": "数据质量工程师", "en": "Data Quality Engineer"}, "caps": [{"zh": "数据校验", "en": "Data validation"}, {"zh": "测试验证", "en": "Testing & verification"}], "org": {"zh": "[某电子地图公司]", "en": "[Digital-map company]"}, "points": [{"zh": "[项目与成果，如：设计 XX 数据校验规则，异常检出率提升 X%]", "en": "[Project & result]"}]}, {"kind": "edu", "period": {"zh": "[20XX – 20XX]", "en": "[20XX – 20XX]"}, "role": {"zh": "数据科学 硕士", "en": "M.S. in Data Science"}, "caps": [{"zh": "机器学习", "en": "Machine learning"}, {"zh": "统计建模", "en": "Statistical modeling"}], "org": {"zh": "[大学名称]（QS Top 30）", "en": "[University] (QS Top 30)"}, "points": []}, {"period": {"zh": "[20XX – 20XX]", "en": "[20XX – 20XX]"}, "role": {"zh": "[岗位名称]", "en": "[Job title]"}, "caps": [{"zh": "金融业务", "en": "Financial services"}, {"zh": "[风控]", "en": "[Risk]"}], "org": {"zh": "[某互联网金融公司] · 3 年", "en": "[Online-finance company] · 3 years"}, "points": [{"zh": "[项目与成果，如有风控相关经历请重点写]", "en": "[Project & result; highlight any risk-management work]"}]}, {"kind": "edu", "period": {"zh": "[20XX – 20XX]", "en": "[20XX – 20XX]"}, "role": {"zh": "金融工程 学士（辅修法律）", "en": "B.S. in Financial Engineering (minor in Law)"}, "caps": [{"zh": "金融工程", "en": "Financial engineering"}, {"zh": "法律基础", "en": "Legal foundations"}], "org": {"zh": "[大学名称]", "en": "[University]"}, "points": []}], "skills": [{"group": {"zh": "编程与数据", "en": "Programming & data"}, "items": ["Python", "SQL", "pandas / NumPy", {"zh": "[数据库：如 MySQL / PostgreSQL / Hive]", "en": "[DBs: e.g. MySQL / PostgreSQL / Hive]"}, {"zh": "DolphinDB（社区版实践）", "en": "DolphinDB (Community Edition, hands-on)"}]}, {"group": {"zh": "金融与量化", "en": "Finance & quant"}, "items": [{"zh": "金融工程", "en": "Financial engineering"}, {"zh": "因子研究与回测", "en": "Factor research & backtesting"}, {"zh": "[风控建模]", "en": "[Risk modeling]"}]}, {"group": {"zh": "售前能力", "en": "Pre-sales"}, "items": [{"zh": "路演讲解", "en": "Roadshows"}, {"zh": "技术培训", "en": "Technical training"}, {"zh": "POC 设计与执行", "en": "POC design & execution"}, {"zh": "技术方案与标书编写", "en": "Solution & RFP writing"}]}, {"group": {"zh": "语言", "en": "Languages"}, "items": [{"zh": "中文（母语）", "en": "Chinese (native)"}, {"zh": "英语（[水平]）", "en": "English ([level])"}]}]}, "ui": {"nav_why": {"zh": "为什么是我", "en": "Why me"}, "nav_roadshow": {"zh": "路演 Demo", "en": "Roadshow"}, "nav_exp": {"zh": "经历", "en": "Experience"}, "nav_contact": {"zh": "联系", "en": "Contact"}, "lang_btn": {"zh": "EN", "en": "中文"}, "theme_btn": {"zh": "切换深浅色", "en": "Toggle theme"}, "cta_roadshow": {"zh": "观看路演 Demo", "en": "Watch the roadshow"}, "cta_resume": {"zh": "下载简历", "en": "Download résumé"}, "cta_contact": {"zh": "联系我", "en": "Get in touch"}, "why_title": {"zh": "为什么适合这个岗位", "en": "Why I fit this role"}, "why_sub": {"zh": "左边是 JD 原文要求，右边是对应的经历证据", "en": "Left: what the job description asks for. Right: the evidence from my experience"}, "jd_label": {"zh": "JD 要求", "en": "The JD asks"}, "me_label": {"zh": "我的证据", "en": "My evidence"}, "exp_sub": {"zh": "标签是每段经历积累下来的核心能力", "en": "Tags show the core skills each stage built"}, "mark_fill": {"zh": "窗口填满：第 {W} 笔起有均值", "en": "Window filled: values from tick {W}"}, "batch_ma": {"zh": "批量结果", "en": "Batch result"}, "stream_ma": {"zh": "流式结果", "en": "Streaming result"}, "jd_match": {"zh": "对应要求", "en": "Maps to"}, "rs_title": {"zh": "路演 Demo", "en": "Roadshow demo"}, "rs_sub": {"zh": "一场面向券商量化团队的模拟售前路演。可用 ← → 键或左右滑动翻页，点击“演示模式”全屏讲解。", "en": "A mock pre-sales roadshow for a broker's quant desk. Use ← → or swipe to navigate; press “Present” for full screen."}, "present": {"zh": "演示模式", "en": "Present"}, "exit": {"zh": "退出演示", "en": "Exit"}, "prev": {"zh": "上一页", "en": "Previous"}, "next": {"zh": "下一页", "en": "Next"}, "demo_symbol": {"zh": "标的", "en": "Symbol"}, "demo_window": {"zh": "移动窗口", "en": "Window"}, "demo_trades": {"zh": "笔", "en": "ticks"}, "demo_stream": {"zh": "▶ 模拟实时流", "en": "▶ Simulate live stream"}, "demo_streaming": {"zh": "流式计算中…", "en": "Streaming…"}, "demo_ok": {"zh": "流式结果（实线）与批量结果（虚线）逐条一致", "en": "Streaming (solid) matches batch (dashed) row by row"}, "demo_note": {"zh": "模拟数据：按 A 股交易时段生成的分钟级价格，仅用于演示。", "en": "Simulated data: minute prices over A-share trading hours, for demonstration only."}, "code_note": {"zh": "示意代码，正式使用前请在 DolphinDB 社区版中验证。", "en": "Illustrative code; verify on DolphinDB Community Edition before real use."}, "price": {"zh": "价格", "en": "Price"}, "ma": {"zh": "移动均价", "en": "Moving avg"}, "bench_plan": {"zh": "测试方案，尚未实测。实际 POC 中会在客户环境、用客户数据按此方案实测，并与客户事先约定通过标准。", "en": "Test plan, not yet measured. In a real POC this runs on the client's environment and data, against pass criteria agreed in advance."}, "bench_what": {"zh": "测什么", "en": "What it measures"}, "bench_status": {"zh": "状态", "en": "Status"}, "bench_pending": {"zh": "待实测", "en": "Pending"}, "bench_method": {"zh": "方法：同一台机器、同一份模拟数据（{rows} 笔成交 + {rows} 笔报价，{symbols} 只股票），DolphinDB 与 pandas 分别计算，每项取 3 次运行的最小耗时。", "en": "Method: same machine, same simulated data ({rows} trades + {rows} quotes, {symbols} symbols); DolphinDB vs pandas, best of 3 runs per test."}, "bench_sample": {"zh": "测试方案，尚未实测。实际 POC 中会在客户环境、用客户数据按此方案实测，并与客户事先约定通过标准。", "en": "Test plan, not yet measured. In a real POC this runs on the client's environment and data, against pass criteria agreed in advance."}, "bench_meta": {"zh": "测试环境", "en": "Environment"}, "bench_rows": {"zh": "行数", "en": "Rows"}, "bench_symbols": {"zh": "股票数", "en": "Symbols"}, "bench_date": {"zh": "测试日期", "en": "Date"}, "bench_caveat": {"zh": "单机内存表测试，耗时取多次运行的最小值，仅供参考。", "en": "Single machine, in-memory tables; best of several runs. Indicative only."}, "bench_table": {"zh": "表格视图", "en": "Table view"}, "bench_chart": {"zh": "图表视图", "en": "Chart view"}, "bench_test": {"zh": "测试项", "en": "Test"}, "bench_speedup": {"zh": "倍数", "en": "Speed-up"}, "bench_faster": {"zh": "快 {x} 倍", "en": "{x}× faster"}, "bench_na": {"zh": "未测", "en": "n/a"}, "exp_title": {"zh": "经历", "en": "Experience"}, "exp_gap": {"zh": "主动转型", "en": "Deliberate pivot"}, "exp_edu": {"zh": "教育", "en": "Education"}, "skills_title": {"zh": "技能", "en": "Skills"}, "contact_title": {"zh": "期待与你交流", "en": "Let's talk"}, "card_email": {"zh": "邮箱", "en": "Email"}, "copy": {"zh": "复制", "en": "Copy"}, "copied": {"zh": "已复制", "en": "Copied"}, "close": {"zh": "关闭", "en": "Close"}, "card_hint": {"zh": "邮件或微信联系均可，通常当天回复。", "en": "Email or WeChat works; I usually reply the same day."}, "qr_cap": {"zh": "微信扫码添加", "en": "Scan to add me on WeChat"}, "qr_missing": {"zh": "微信二维码待添加", "en": "WeChat QR coming soon"}, "contact_sub": {"zh": "欢迎联系我，可以现场为你讲一遍这场路演。", "en": "Happy to walk you through this roadshow live."}, "footer": {"zh": "用 Python 生成 · 部署于 GitHub Pages", "en": "Generated with Python · Hosted on GitHub Pages"}}, "roadshow": {"deck_title": {"zh": "DolphinDB 量化投研一体化方案", "en": "DolphinDB for Unified Quant Research & Trading"}, "slides": [{"type": "title", "title": {"zh": "让因子从研究到实盘，只写一次", "en": "Write a factor once, from research to production"}, "subtitle": {"zh": "DolphinDB 量化投研一体化方案 · 示例路演", "en": "DolphinDB unified quant platform · Sample roadshow"}, "note": {"zh": "说明：本路演为求职展示用的模拟路演，客户场景为虚构，图表数据为模拟数据。", "en": "Note: a mock roadshow for a job application. The client scenario is fictional and chart data is simulated."}}, {"type": "stats", "kicker": {"zh": "01 · 客户场景", "en": "01 · Client scenario"}, "title": {"zh": "某券商量化投资部（虚构）", "en": "Quant desk of a securities firm (fictional)"}, "items": [{"v": {"zh": "数十亿", "en": "Billions"}, "u": {"zh": "条 / 交易日", "en": "rows / day"}, "d": {"zh": "全市场股票与期货 Level-2 行情新增记录", "en": "new Level-2 rows across all equities and futures"}}, {"v": {"zh": "数小时", "en": "Hours"}, "u": {"zh": "/ 次", "en": "per run"}, "d": {"zh": "研究员在本地用 Python 读文件，跑一次全市场回测", "en": "for one full-market backtest on local Python and flat files"}}, {"v": {"zh": "2 套", "en": "2"}, "u": {"zh": "代码", "en": "codebases"}, "d": {"zh": "研究与实盘各写一套因子代码，上线慢、结果偶有不一致", "en": "for research and production: slow to ship, results sometimes differ"}}, {"v": {"zh": "收盘后", "en": "After close"}, "u": {"zh": "", "en": ""}, "d": {"zh": "才能看到组合风险指标，风控希望盘中实时计算", "en": "is when risk sees portfolio metrics; they want them intraday"}}]}, {"type": "cards", "kicker": {"zh": "02 · 痛点", "en": "02 · Pain points"}, "title": {"zh": "四个核心问题", "en": "Four core problems"}, "items": [{"icon": "layers", "t": {"zh": "数据分散", "en": "Scattered data"}, "d": {"zh": "文件、关系库、缓存各存一份，口径难统一", "en": "Files, RDBMS and caches each hold a copy; definitions drift"}}, {"icon": "clock", "t": {"zh": "计算太慢", "en": "Slow compute"}, "d": {"zh": "数据先搬到本地再计算，IO 成为瓶颈", "en": "Data is moved to the client before computing; IO is the bottleneck"}}, {"icon": "code", "t": {"zh": "两套代码", "en": "Two codebases"}, "d": {"zh": "研究用 Python，实盘用 C++/Java，重写成本高", "en": "Python for research, C++/Java for production; costly rewrites"}}, {"icon": "alert", "t": {"zh": "风控滞后", "en": "Lagging risk"}, "d": {"zh": "风险指标 T+0 收盘后才能看到", "en": "Risk metrics only visible after the close"}}]}, {"type": "flow", "kicker": {"zh": "03 · 方案架构", "en": "03 · Architecture"}, "title": {"zh": "一条数据，两条路径，同一个因子", "en": "One feed, two paths, one factor"}, "source": {"t": {"zh": "行情与交易数据源", "en": "Market & trade feeds"}, "d": {"zh": "Level-2 快照 / 逐笔 / 委托", "en": "L2 snapshots / ticks / orders"}}, "lanes": [{"tag": {"zh": "实时路径", "en": "Real-time path"}, "nodes": [{"icon": "zap", "t": {"zh": "流数据表 + 流计算引擎", "en": "Stream tables + engines"}, "d": {"zh": "逐笔增量计算", "en": "Incremental, tick by tick"}}, {"icon": "activity", "t": {"zh": "实时因子 · 实时风控", "en": "Live factors · live risk"}, "d": {"zh": "盘中实时更新", "en": "Updated intraday"}}]}, {"tag": {"zh": "历史路径", "en": "Historical path"}, "nodes": [{"icon": "database", "t": {"zh": "分布式时序存储（TSDB）", "en": "Distributed TSDB storage"}, "d": {"zh": "按日期 + 代码分区", "en": "Partitioned by date + symbol"}}, {"icon": "trend", "t": {"zh": "研究与回测", "en": "Research & backtesting"}, "d": {"zh": "Python API · Jupyter", "en": "Python API · Jupyter"}}]}], "expr": "mavg(price, W)", "callout": {"zh": "关键价值：同一份因子表达式，既跑历史批量计算，也跑实时流式计算", "en": "Key value: the same factor expression runs on historical batches and on live streams"}}, {"type": "demo", "kicker": {"zh": "04 · 交互演示", "en": "04 · Live demo"}, "title": {"zh": "一个因子，批量与流式结果一致", "en": "One factor, identical in batch and streaming"}}, {"type": "poc", "kicker": {"zh": "05 · POC 设计", "en": "05 · POC design"}, "title": {"zh": "两周 POC：功能、性能、对比三类验证", "en": "Two-week POC: functional, performance, comparison"}, "cols": [{"t": {"zh": "功能验证", "en": "Functional"}, "items": [{"zh": "历史行情入库后与源数据逐条核对", "en": "Ingested history reconciled row-by-row with source"}, {"zh": "因子结果与客户现有 Python 结果一致", "en": "Factor output matches the client's existing Python"}, {"zh": "流式与批量计算结果一致", "en": "Streaming output matches batch output"}, {"zh": "权限控制与高可用切换", "en": "Access control & HA failover"}]}, {"t": {"zh": "性能验证", "en": "Performance"}, "items": [{"zh": "写入吞吐（条/秒）", "en": "Ingestion throughput (rows/s)"}, {"zh": "典型查询延迟：单股单日 / 全市场单日", "en": "Query latency: one symbol-day / full market-day"}, {"zh": "全市场因子批量计算耗时", "en": "Full-market factor batch time"}, {"zh": "流计算端到端延迟（P99）", "en": "Streaming end-to-end latency (P99)"}]}, {"t": {"zh": "对比验证", "en": "Comparison"}, "items": [{"zh": "与现有方案同数据、同硬件、同口径对比", "en": "Same data, hardware and definitions as the incumbent"}, {"zh": "资源占用：CPU、内存、存储压缩比", "en": "Resources: CPU, memory, compression ratio"}, {"zh": "开发效率：实现同一因子所需代码量", "en": "Productivity: lines of code per factor"}, {"zh": "验收标准在启动会上与客户共同确认", "en": "Acceptance criteria agreed with the client at kickoff"}]}]}, {"type": "bench", "kicker": {"zh": "06 · 性能对比", "en": "06 · Benchmark"}, "title": {"zh": "同一份数据，同一台机器", "en": "Same data, same machine"}}, {"type": "value", "kicker": {"zh": "07 · 价值与下一步", "en": "07 · Value & next steps"}, "title": {"zh": "POC 要验证的目标", "en": "What the POC sets out to prove"}, "items": [{"icon": "zap", "t": {"zh": "研究提速", "en": "Faster research"}, "d": {"zh": "计算贴近数据，全市场因子迭代从小时级缩短", "en": "Compute next to the data; cut full-market iteration from hours"}}, {"icon": "link", "t": {"zh": "研究即实盘", "en": "Research = production"}, "d": {"zh": "一套因子代码，消除重写与口径差异", "en": "One factor codebase; no rewrites, no drift"}}, {"icon": "activity", "t": {"zh": "风控实时化", "en": "Real-time risk"}, "d": {"zh": "盘中实时计算组合风险指标", "en": "Intraday portfolio risk metrics"}}, {"icon": "coins", "t": {"zh": "降低总成本", "en": "Lower TCO"}, "d": {"zh": "减少多套系统的存储与运维", "en": "Fewer systems to store and operate"}}], "steps": [{"zh": "需求调研会", "en": "Discovery workshop"}, {"zh": "POC 环境部署", "en": "POC environment"}, {"zh": "两周 POC 测试", "en": "Two-week POC"}, {"zh": "结果评审与方案", "en": "Review & proposal"}]}]}, "demo": {"symbols": [{"id": "SIM.A", "seed": 7, "base": 12.5}, {"id": "SIM.B", "seed": 21, "base": 38.2}, {"id": "SIM.C", "seed": 99, "base": 165.0}], "code": [{"tab": {"zh": "DolphinDB · 批量研究", "en": "DolphinDB · Batch"}, "comment": "//", "code": {"zh": "// ① 建库：日期 VALUE 分区 + 股票代码 HASH 分区，TSDB 引擎\ndbDate = database(, VALUE, 2026.01.01..2026.12.31)\ndbSym  = database(, HASH, [SYMBOL, 20])\ndb = database(\"dfs://level2\", COMPO, [dbDate, dbSym], engine=\"TSDB\")\n\n// ② 因子：每只股票最近 {W} 笔成交的移动均价\ntrades = loadTable(\"dfs://level2\", \"trades\")\nfactor = select symbol, tradeTime, price, mavg(price, {W}) as ma\n         from trades\n         where date(tradeTime) = 2026.12.11\n         context by symbol\n\n// ③ 1 分钟 K 线\nbars = select first(price) as open, max(price) as high,\n              min(price) as low, last(price) as close, sum(volume) as vol\n       from trades\n       where date(tradeTime) = 2026.12.11\n       group by symbol, bar(tradeTime, 1m) as minute", "en": "// 1. Database: VALUE partition on date + HASH partition on symbol, TSDB engine\ndbDate = database(, VALUE, 2026.01.01..2026.12.31)\ndbSym  = database(, HASH, [SYMBOL, 20])\ndb = database(\"dfs://level2\", COMPO, [dbDate, dbSym], engine=\"TSDB\")\n\n// 2. Factor: moving average of the last {W} trades per symbol\ntrades = loadTable(\"dfs://level2\", \"trades\")\nfactor = select symbol, tradeTime, price, mavg(price, {W}) as ma\n         from trades\n         where date(tradeTime) = 2026.12.11\n         context by symbol\n\n// 3. One-minute bars\nbars = select first(price) as open, max(price) as high,\n              min(price) as low, last(price) as close, sum(volume) as vol\n       from trades\n       where date(tradeTime) = 2026.12.11\n       group by symbol, bar(tradeTime, 1m) as minute"}}, {"tab": {"zh": "DolphinDB · 实时流", "en": "DolphinDB · Streaming"}, "comment": "//", "code": {"zh": "// 实时行情写入流数据表\nshare streamTable(10000:0, `symbol`tradeTime`price`volume,\n      [SYMBOL, TIMESTAMP, DOUBLE, INT]) as tickStream\noutput = table(10000:0, `symbol`tradeTime`ma, [SYMBOL, TIMESTAMP, DOUBLE])\n\n// 响应式状态引擎：因子表达式与批量研究完全相同 mavg(price, {W})\nengine = createReactiveStateEngine(name=\"maEngine\",\n    metrics=[<tradeTime>, <mavg(price, {W})>],\n    dummyTable=tickStream, outputTable=output, keyColumn=\"symbol\")\n\n// 订阅流数据，每来一笔行情就增量更新因子\nsubscribeTable(tableName=\"tickStream\", actionName=\"maFactor\",\n    handler=tableInsert{engine}, msgAsTable=true)", "en": "// Live ticks land in a stream table\nshare streamTable(10000:0, `symbol`tradeTime`price`volume,\n      [SYMBOL, TIMESTAMP, DOUBLE, INT]) as tickStream\noutput = table(10000:0, `symbol`tradeTime`ma, [SYMBOL, TIMESTAMP, DOUBLE])\n\n// Reactive state engine: the SAME expression as in research, mavg(price, {W})\nengine = createReactiveStateEngine(name=\"maEngine\",\n    metrics=[<tradeTime>, <mavg(price, {W})>],\n    dummyTable=tickStream, outputTable=output, keyColumn=\"symbol\")\n\n// Subscribe: every incoming tick updates the factor incrementally\nsubscribeTable(tableName=\"tickStream\", actionName=\"maFactor\",\n    handler=tableInsert{engine}, msgAsTable=true)"}}, {"tab": {"zh": "Python API · 对照", "en": "Python API · vs pandas"}, "comment": "#", "code": {"zh": "import dolphindb as ddb\n\ns = ddb.session()\ns.connect(\"localhost\", 8848, \"admin\", \"123456\")\n\n# 研究员在 Jupyter 中调用服务端计算，只取回结果\nfactor = s.run(\"\"\"\n    select symbol, tradeTime, mavg(price, {W}) as ma\n    from loadTable(\"dfs://level2\", \"trades\")\n    where date(tradeTime) = 2026.12.11\n    context by symbol\n\"\"\")\n\n# 对照：纯 pandas 需要先把全量数据读进本地内存再计算\n# df[\"ma\"] = (df.groupby(\"symbol\")[\"price\"]\n#               .transform(lambda x: x.rolling({W}).mean()))", "en": "import dolphindb as ddb\n\ns = ddb.session()\ns.connect(\"localhost\", 8848, \"admin\", \"123456\")\n\n# Researchers call server-side compute from Jupyter and fetch only results\nfactor = s.run(\"\"\"\n    select symbol, tradeTime, mavg(price, {W}) as ma\n    from loadTable(\"dfs://level2\", \"trades\")\n    where date(tradeTime) = 2026.12.11\n    context by symbol\n\"\"\")\n\n# For comparison: pure pandas must load everything into local memory first\n# df[\"ma\"] = (df.groupby(\"symbol\")[\"price\"]\n#               .transform(lambda x: x.rolling({W}).mean()))"}}]}, "bench": {"is_sample": true, "meta": {"rows": 2000000, "symbols": 500, "env": "-", "date": "-"}, "tests": [{"id": "ohlc", "pandas_ms": 1800, "dolphindb_ms": 120}, {"id": "mavg", "pandas_ms": 900, "dolphindb_ms": 60}, {"id": "asof", "pandas_ms": 1500, "dolphindb_ms": 150}, {"id": "vwap", "pandas_ms": 300, "dolphindb_ms": 25}]}, "bench_tests": {"ohlc": {"zh": "1 分钟 K 线聚合", "en": "1-minute OHLC bars"}, "mavg": {"zh": "分组移动均价（20 笔）", "en": "Per-symbol moving average (20)"}, "asof": {"zh": "成交与报价 asof join", "en": "Trades × quotes as-of join"}, "vwap": {"zh": "分股票 VWAP", "en": "Per-symbol VWAP"}}, "bench_desc": {"ohlc": {"zh": "按股票、按分钟聚合开高低收与成交量", "en": "Open/high/low/close and volume per symbol per minute"}, "mavg": {"zh": "每只股票最近 20 笔成交的滑动均价，即演示页里的因子", "en": "20-trade rolling mean per symbol: the factor from the demo"}, "asof": {"zh": "每笔成交匹配此前最近一笔报价，盘口分析的基础操作", "en": "Match each trade to the latest prior quote, a core microstructure op"}, "vwap": {"zh": "成交量加权平均价", "en": "Volume-weighted average price"}}, "script": ""};</script>
+<script>
+(function () {
+  "use strict";
+  var D = window.__DATA__;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var lang = "zh";
+  try { lang = localStorage.getItem("pf-lang") || ((navigator.language || "zh").toLowerCase().indexOf("zh") === 0 ? "zh" : "en"); } catch (e) {}
+  function t(v) { if (v && typeof v === "object" && !Array.isArray(v) && ("zh" in v || "en" in v)) { return v[lang] != null ? v[lang] : (v.zh != null ? v.zh : v.en); } return v; }
+  function U(k) { return t(D.ui[k]); }
+  var ICONS = {
+    layers: '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    code: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+    alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    coins: '<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4"/>',
+    database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
+    trend: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+    feed: '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>'
+  };
+  function ico(n) { return ICONS[n] ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + "</svg>" : ""; }
+  function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+  var curSec = null;
+  var S = { slide: Math.max(0, (parseInt(new URLSearchParams(location.search).get("slide"), 10) || 1) - 1), W: 20, sym: 0, tab: 0, stream: null, timer: null, ok: false, table: false };
+
+  /* ---------- tooltip ---------- */
+  var tip = $("#tip");
+  function showTip(html, x, y) {
+    tip.innerHTML = html; tip.classList.add("on");
+    var w = tip.offsetWidth, h = tip.offsetHeight, vw = window.innerWidth;
+    var left = x + 14; if (left + w > vw - 8) left = x - w - 14; if (left < 8) left = 8;
+    var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function hideTip() { tip.classList.remove("on"); }
+
+  /* ---------- simulated prices (seeded, A-share session 09:30-11:30, 13:00-15:00) ---------- */
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+  var N = 240;
+  var LABELS = (function () { var a = []; for (var i = 0; i < N; i++) { var m = i < 120 ? 9 * 60 + 30 + i : 13 * 60 + (i - 120); a.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0")); } return a; })();
+  var SERIES = D.demo.symbols.map(function (s) {
+    var r = rng(s.seed), p = s.base, out = [];
+    for (var i = 0; i < N; i++) {
+      var u = Math.max(r(), 1e-9), v = r(), z = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+      p = p * (1 + 0.0016 * z + 0.00025 * Math.sin(i / 28));
+      out.push(Math.round(p * 100) / 100);
+    }
+    return out;
+  });
+  function mavg(a, w) { var out = [], s = 0; for (var i = 0; i < a.length; i++) { s += a[i]; if (i >= w) s -= a[i - w]; out.push(i >= w - 1 ? s / w : null); } return out; }
+
+  /* ---------- line chart (SVG, crosshair + tooltip) ---------- */
+  function niceTicks(lo, hi, n) {
+    var span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), err = step0 / mag;
+    var step = (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1) * mag, out = [];
+    for (var v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+  function lineChart(el, cfg) {
+    var W = Math.max(el.clientWidth, 280), H = cfg.height || 280, m = { t: 10, r: 14, b: 26, l: 50 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b, n = cfg.labels.length, vals = [];
+    cfg.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null && isFinite(v)) vals.push(v); }); });
+    if (!vals.length) vals = [0, 1];
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    if (cfg.yMin != null) lo = Math.min(lo, cfg.yMin);
+    if (lo === hi) { lo -= 1; hi += 1; }
+    var pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+    var X = function (i) { return m.l + (n <= 1 ? 0 : i * iw / (n - 1)); };
+    var Y = function (v) { return m.t + ih - (v - lo) / (hi - lo) * ih; };
+    var g = "";
+    niceTicks(lo, hi, 4).forEach(function (v) {
+      g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--grid)"/>';
+      g += '<text x="' + (m.l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + esc(cfg.yFmt ? cfg.yFmt(v) : v) + "</text>";
+    });
+    (cfg.xTicks || []).forEach(function (i) {
+      g += '<text x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(cfg.labels[i]) + "</text>";
+    });
+    g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + (m.t + ih) + '" y2="' + (m.t + ih) + '" stroke="var(--axis)"/>';
+    cfg.series.forEach(function (s) {
+      var d = "", pen = false;
+      s.values.forEach(function (v, i) { if (v == null || !isFinite(v)) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); pen = true; });
+      g += '<path d="' + d + '"' + (s.cls ? ' class="' + s.cls + '"' : "") + ' fill="none" stroke="var(' + s.color + ')" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' + (s.dash ? ' stroke-dasharray="6 5"' : "") + "/>";
+    });
+    (cfg.marks || []).forEach(function (mk) {
+      var x = X(mk.i), right = x > m.l + iw * 0.62;
+      g += '<line x1="' + x + '" x2="' + x + '" y1="' + (m.t + 14) + '" y2="' + (m.t + ih) + '" stroke="var(--text-3)" stroke-dasharray="2 3"/>';
+      g += '<text class="mk" x="' + (x + (right ? -6 : 6)) + '" y="' + (m.t + 10) + '" text-anchor="' + (right ? "end" : "start") + '">' + esc(mk.label) + "</text>";
+    });
+    if (cfg.live) {
+      var lv = cfg.series[cfg.live.k].values[cfg.live.i];
+      if (lv != null && isFinite(lv)) {
+        g += '<circle class="pulse" cx="' + X(cfg.live.i) + '" cy="' + Y(lv) + '" r="5" fill="var(' + cfg.series[cfg.live.k].color + ')"/>';
+        g += '<circle cx="' + X(cfg.live.i) + '" cy="' + Y(lv) + '" r="4" fill="var(' + cfg.series[cfg.live.k].color + ')" stroke="var(--surface)" stroke-width="2"/>';
+      }
+    }
+    g += '<g class="xh" style="display:none"><line y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="var(--text-3)" stroke-dasharray="3 3"/>';
+    cfg.series.forEach(function (s, k) { g += '<circle r="4.5" fill="var(' + s.color + ')" stroke="var(--surface)" stroke-width="2" data-k="' + k + '"/>'; });
+    g += "</g>";
+    g += '<rect x="' + m.l + '" y="' + m.t + '" width="' + iw + '" height="' + ih + '" fill="transparent" style="touch-action:pan-y"/>';
+    el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" height="' + H + '" role="img" aria-label="' + esc(cfg.aria || "") + '">' + g + "</svg>";
+    var svg = el.querySelector("svg"), xh = svg.querySelector(".xh"), rect = svg.querySelector("rect:last-of-type");
+    function move(ev) {
+      var b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) * (W / b.width);
+      var i = Math.round((px - m.l) / iw * (n - 1)); i = Math.max(0, Math.min(n - 1, i));
+      if (cfg.maxIndex != null) i = Math.min(i, cfg.maxIndex);
+      var any = false, html = "<b>" + esc(cfg.labels[i]) + "</b>";
+      xh.style.display = ""; xh.querySelector("line").setAttribute("x1", X(i)); xh.querySelector("line").setAttribute("x2", X(i));
+      cfg.series.forEach(function (s, k) {
+        var v = s.values[i], c = xh.querySelector('circle[data-k="' + k + '"]');
+        if (v == null || !isFinite(v)) { c.style.display = "none"; return; }
+        any = true; c.style.display = ""; c.setAttribute("cx", X(i)); c.setAttribute("cy", Y(v));
+        html += '<div><i style="background:var(' + s.color + ')"></i>' + esc(s.name) + '<span class="tv">' + esc(cfg.yFmt ? cfg.yFmt(v, true) : v) + "</span></div>";
+      });
+      if (any) showTip(html, ev.clientX, ev.clientY); else hideTip();
+    }
+    rect.addEventListener("pointermove", move);
+    rect.addEventListener("pointerdown", move);
+    rect.addEventListener("pointerleave", function () { xh.style.display = "none"; hideTip(); });
+  }
+
+  /* ---------- page sections ---------- */
+  function renderChrome() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = t(D.profile.name) + " · " + t(D.profile.title);
+    $("#brand").textContent = t(D.profile.name);
+    $("#nav").innerHTML = [["why", "nav_why"], ["roadshow", "nav_roadshow"], ["experience", "nav_exp"], ["contact", "nav_contact"]]
+      .map(function (p) { return '<a href="#' + p[0] + '" data-sec="' + p[0] + '"' + (p[0] === curSec ? ' class="on"' : "") + ">" + esc(U(p[1])) + "</a>"; }).join("");
+    $("#langBtn").textContent = U("lang_btn");
+    $("#themeBtn").title = U("theme_btn");
+    $("#footBox").textContent = "© " + new Date().getFullYear() + " " + t(D.profile.name) + " · " + U("footer");
+  }
+  function ctas() {
+    var P = D.profile, h = '<a class="btn" href="#roadshow">' + esc(U("cta_roadshow")) + "</a>";
+    if (P.resume_url) h += '<a class="btn ghost" href="' + esc(P.resume_url) + '" target="_blank" rel="noopener">' + esc(U("cta_resume")) + "</a>";
+    h += '<button class="btn ghost" type="button" data-card>' + esc(U("cta_contact")) + "</button>";
+    return h;
+  }
+  function renderHero() {
+    var P = D.profile;
+    $("#hero").innerHTML =
+      '<p class="eyebrow">' + esc(t(P.title)) + "</p><h1>" + esc(t(P.name)) + '</h1><p class="tagline">' + esc(t(P.tagline)) + "</p>" +
+      '<div class="ctas">' + ctas() + "</div>" +
+      '<div class="stats">' + P.stats.map(function (s) { return '<div class="card stat"><b>' + esc(t(s.value)) + "</b><span>" + esc(t(s.label)) + "</span></div>"; }).join("") + "</div>";
+  }
+  function renderWhy() {
+    $("#whyBox").innerHTML = "<h2>" + esc(U("why_title")) + '</h2><p class="sub">' + esc(U("why_sub")) + "</p>" +
+      '<div class="jhead"><span>' + esc(U("jd_label")) + "</span><span>" + esc(U("me_label")) + '</span></div><div class="jdmap">' +
+      D.profile.why.map(function (w) {
+        return '<div class="jrow"><div class="jreq">' + esc(t(w.req)) + '</div><div class="jlink" aria-hidden="true"><b>' + ico("check") + "</b></div>" +
+          '<div class="card jme"><h3>' + esc(t(w.title)) + '</h3><ul class="proofs">' + (w.proof || []).map(function (x) { return "<li>" + esc(t(x)) + "</li>"; }).join("") +
+          "</ul><p>" + esc(t(w.body)) + "</p></div></div>";
+      }).join("") + "</div>";
+  }
+
+  /* ---------- roadshow ---------- */
+  function renderRoadshow() {
+    var R = D.roadshow, n = R.slides.length;
+    $("#rsBox").innerHTML = "<h2>" + esc(U("rs_title")) + '</h2><p class="sub">' + esc(U("rs_sub")) + "</p>" +
+      '<div class="card deck" id="deck"><div class="deckbar"><span class="dt">' + esc(t(R.deck_title)) + '</span><span class="sp"></span>' +
+      '<span class="counter" id="counter"></span>' +
+      '<button class="iconbtn" id="prevBtn" type="button" aria-label="' + esc(U("prev")) + '">←</button>' +
+      '<button class="iconbtn" id="nextBtn" type="button" aria-label="' + esc(U("next")) + '">→</button>' +
+      '<button class="iconbtn" id="presentBtn" type="button"></button></div>' +
+      '<div class="slide" id="slide" tabindex="0" aria-live="polite"></div>' +
+      '<div class="dots" id="dots">' + R.slides.map(function (_, i) { return '<button class="dot" type="button" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>'; }).join("") + "</div></div>";
+    $("#prevBtn").onclick = function () { go(S.slide - 1); };
+    $("#nextBtn").onclick = function () { go(S.slide + 1); };
+    $("#presentBtn").onclick = togglePresent;
+    $("#dots").onclick = function (e) { var b = e.target.closest(".dot"); if (b) go(+b.dataset.i); };
+    var deck = $("#deck"), x0 = null, y0 = null;
+    deck.addEventListener("touchstart", function (e) { if (e.target.closest(".chart,pre,input,.tabs")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    deck.addEventListener("touchend", function (e) {
+      if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(S.slide + (dx < 0 ? 1 : -1)); x0 = null;
+    }, { passive: true });
+    paintSlide();
+  }
+  function presenting() { var d = $("#deck"); return d && d.classList.contains("presenting"); }
+  function togglePresent() {
+    var d = $("#deck"), on = !d.classList.contains("presenting");
+    d.classList.toggle("presenting", on);
+    document.body.style.overflow = on ? "hidden" : "";
+    if (on && d.requestFullscreen) d.requestFullscreen().catch(function () {});
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    $("#presentBtn").textContent = on ? U("exit") : U("present");
+    paintSlide();
+  }
+  document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && presenting()) togglePresent(); });
+  function go(i) { var n = D.roadshow.slides.length; i = Math.max(0, Math.min(n - 1, i)); if (i === S.slide) return; resetDemo(); S.slide = i; paintSlide(); }
+  document.addEventListener("keydown", function (e) {
+    if (e.target.matches("input,textarea,select")) return;
+    var deck = $("#deck"); if (!deck) return;
+    var r = deck.getBoundingClientRect(), visible = r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.4;
+    if (!presenting() && !visible) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { go(S.slide + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { go(S.slide - 1); e.preventDefault(); }
+    else if (e.key === "Escape" && presenting()) togglePresent();
+  });
+
+  function head(s) { return '<div class="kicker">' + esc(t(s.kicker)) + "</div><h3>" + esc(t(s.title)) + "</h3>"; }
+  function paintSlide() {
+    var R = D.roadshow, s = R.slides[S.slide], el = $("#slide"), h = "";
+    $("#counter").textContent = (S.slide + 1) + " / " + R.slides.length;
+    $("#presentBtn").textContent = presenting() ? U("exit") : U("present");
+    $("#prevBtn").disabled = S.slide === 0; $("#nextBtn").disabled = S.slide === R.slides.length - 1;
+    Array.prototype.forEach.call(document.querySelectorAll(".dot"), function (d, i) { d.classList.toggle("on", i === S.slide); });
+    if (s.type === "title") {
+      h = '<div class="s-title"><div class="kicker">' + esc(t(R.deck_title)) + "</div><h3>" + esc(t(s.title)) + '</h3><div class="stsub">' + esc(t(s.subtitle)) + '</div><div class="disclaimer" role="note"><span aria-hidden="true">⚠</span><span>' + esc(t(s.note)) + "</span></div></div>";
+    } else if (s.type === "stats") {
+      h = head(s) + '<div class="bigstats">' + s.items.map(function (x) { return '<div class="bstat"><span class="bv">' + esc(t(x.v)) + '</span><span class="bu">' + esc(t(x.u)) + "</span><p>" + esc(t(x.d)) + "</p></div>"; }).join("") + "</div>";
+    } else if (s.type === "flow") {
+      var node = function (x, out) { return '<div class="fnode' + (out ? " out" : "") + '">' + ico(x.icon) + "<b>" + esc(t(x.t)) + "</b><span>" + esc(t(x.d)) + "</span>" + (out ? '<div><code class="expr">' + esc(s.expr) + "</code></div>" : "") + "</div>"; };
+      h = head(s) + '<div class="flow">' + node({ icon: "feed", t: s.source.t, d: s.source.d }) + '<div class="fstub"></div><div class="lanes">' +
+        s.lanes.map(function (ln) { return '<div class="lane"><span class="ltag">' + esc(t(ln.tag)) + '</span><span class="fa"></span>' + node(ln.nodes[0]) + '<span class="fa"></span>' + node(ln.nodes[1], true) + "</div>"; }).join("") +
+        '</div></div><div class="callout">' + esc(t(s.callout)) + "</div>";
+    } else if (s.type === "bullets") {
+      h = head(s) + '<ul class="blist">' + s.items.map(function (x) { return "<li>" + esc(t(x)) + "</li>"; }).join("") + "</ul>";
+    } else if (s.type === "cards" || s.type === "value") {
+      h = head(s) + '<div class="pcards">' + s.items.map(function (x) { return '<div class="pcard">' + (x.icon ? '<div class="picon">' + ico(x.icon) + "</div>" : "") + "<b>" + esc(t(x.t)) + "</b><span>" + esc(t(x.d)) + "</span></div>"; }).join("") + "</div>";
+      if (s.steps) h += '<div class="steps">' + s.steps.map(function (x) { return '<div class="step">' + esc(t(x)) + "</div>"; }).join("") + "</div>";
+    } else if (s.type === "arch") {
+      h = head(s) + '<div class="arch">' + s.nodes.map(function (x, i) { return (i ? '<div class="arrow" aria-hidden="true">→</div>' : "") + '<div class="anode"><b>' + esc(t(x.t)) + "</b><span>" + esc(t(x.d)) + "</span></div>"; }).join("") + "</div>" +
+        '<div class="callout">' + esc(t(s.callout)) + "</div>";
+    } else if (s.type === "poc") {
+      h = head(s) + '<div class="cols3">' + s.cols.map(function (c) { return '<div class="col"><b>' + esc(t(c.t)) + "</b><ul>" + c.items.map(function (x) { return "<li>" + esc(t(x)) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
+    } else if (s.type === "demo") {
+      h = head(s) + demoShell();
+    } else if (s.type === "bench") {
+      h = head(s) + '<div id="benchBox"></div>';
+    }
+    el.innerHTML = h;
+    if (s.type === "demo") initDemo();
+    if (s.type === "bench") renderBench();
+  }
+
+  /* ---------- live demo ---------- */
+  function demoShell() {
+    return '<div class="demo"><div>' +
+      '<div class="controls"><span class="ctl">' + esc(U("demo_symbol")) + ' <span class="seg" id="symSeg">' +
+      D.demo.symbols.map(function (s, i) { return '<button type="button" data-i="' + i + '" class="' + (i === S.sym ? "on" : "") + '">' + esc(s.id) + "</button>"; }).join("") + "</span></span>" +
+      '<label class="ctl">' + esc(U("demo_window")) + ' <input type="range" id="wIn" min="5" max="60" step="1" value="' + S.W + '"><output id="wOut"></output></label>' +
+      '<button class="btn" type="button" id="streamBtn" style="padding:7px 14px;font-size:13.5px"></button></div>' +
+      '<div class="legend" id="demoLegend"></div>' +
+      '<div class="chart" id="demoChart"></div><div class="status" id="demoStatus"></div><div class="note">' + esc(U("demo_note")) + "</div></div>" +
+      '<div class="codebox"><div class="tabs" id="codeTabs">' + D.demo.code.map(function (c, i) { return '<button type="button" data-i="' + i + '" class="' + (i === S.tab ? "on" : "") + '">' + esc(t(c.tab)) + "</button>"; }).join("") + "</div>" +
+      '<pre id="code"></pre><div class="codenote">' + esc(U("code_note")) + "</div></div></div>";
+  }
+  function codeHTML() {
+    var c = D.demo.code[S.tab], src = t(c.code), mark = c.comment;
+    return src.split("\n").map(function (line) {
+      var k = line.indexOf(mark), body = k >= 0 ? line.slice(0, k) : line, com = k >= 0 ? line.slice(k) : "";
+      var paint = function (s) { return esc(s).split("{W}").join('<span class="w">' + S.W + "</span>"); };
+      return paint(body) + (com ? '<span class="c">' + paint(com) + "</span>" : "");
+    }).join("\n");
+  }
+  function drawDemo() {
+    var el = $("#demoChart"); if (!el) return;
+    var price = SERIES[S.sym], ma = mavg(price, S.W), streaming = S.stream != null, upto = streaming ? S.stream : N;
+    var cut = function (a) { return a.map(function (v, i) { return i < upto ? v : null; }); };
+    var incVals = function () { var out = []; for (var i = 0; i < N; i++) out.push(S.inc && i < S.inc.length ? S.inc[i] : null); return out; };
+    $("#wOut").textContent = S.W + " " + U("demo_trades");
+    var series = [{ name: U("price"), color: "--s1", values: cut(price) }];
+    var leg = '<span><i style="background:var(--s1)"></i>' + esc(U("price")) + "</span>";
+    if (streaming || S.ok) {
+      series.push({ name: U("stream_ma") + " W=" + S.W, color: "--s2", values: incVals() });
+      leg += '<span><i style="background:var(--s2)"></i>' + esc(U("stream_ma")) + " (W=" + S.W + ")</span>";
+      if (S.ok) {
+        series.push({ name: U("batch_ma"), color: "--text", values: ma, dash: true, cls: "flash" });
+        leg += '<span><i style="background:repeating-linear-gradient(90deg,var(--text) 0 4px,transparent 4px 7px)"></i>' + esc(U("batch_ma")) + "</span>";
+      }
+    } else {
+      series.push({ name: U("ma") + " W=" + S.W, color: "--s2", values: ma });
+      leg += '<span><i style="background:var(--s2)"></i>' + esc(U("ma")) + " (W=" + S.W + ")</span>";
+    }
+    $("#demoLegend").innerHTML = leg;
+    var marks = upto >= S.W ? [{ i: S.W - 1, label: U("mark_fill").replace("{W}", S.W) }] : [];
+    lineChart(el, {
+      labels: LABELS, height: presenting() ? Math.min(window.innerHeight * 0.45, 420) : 280, xTicks: [0, 60, 120, 180, 239], maxIndex: upto - 1,
+      aria: U("price") + " / " + U("ma"), marks: marks, live: streaming && upto > 0 ? { k: 0, i: upto - 1 } : null,
+      yFmt: function (v, full) { return full ? v.toFixed(2) : (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)); },
+      series: series
+    });
+    var st = $("#demoStatus");
+    if (streaming) { st.className = "status"; st.textContent = U("demo_streaming") + " " + S.stream + " / " + N; }
+    else if (S.ok) { st.className = "status ok"; st.textContent = "✓ " + U("demo_ok") + "（" + N + " / " + N + "）"; }
+    else { st.className = "status"; st.textContent = ""; }
+  }
+  function stopStream() { if (S.timer) clearInterval(S.timer); S.timer = null; S.stream = null; }
+  function resetDemo() { stopStream(); S.ok = false; S.inc = null; var b = $("#streamBtn"); if (b) b.disabled = false; }
+  function startStream() {
+    stopStream(); S.ok = false;
+    var price = SERIES[S.sym], batch = mavg(price, S.W), w = S.W, sum = 0, inc = [];
+    S.inc = inc; S.stream = 0;
+    $("#streamBtn").disabled = true;
+    S.timer = setInterval(function () {
+      // 增量计算：每来一个新价格，只更新滑动窗口的和
+      var i = S.stream; sum += price[i]; if (i >= w) sum -= price[i - w];
+      inc.push(i >= w - 1 ? sum / w : null);
+      S.stream = i + 1;
+      if (S.stream >= N) {
+        var same = inc.every(function (v, k) { return (v == null && batch[k] == null) || Math.abs(v - batch[k]) < 1e-9; });
+        stopStream(); S.ok = same; if (!same) S.inc = null; $("#streamBtn").disabled = false;
+      }
+      drawDemo();
+    }, 35);
+  }
+  function initDemo() {
+    $("#streamBtn").textContent = U("demo_stream");
+    $("#code").innerHTML = codeHTML();
+    $("#symSeg").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; resetDemo(); S.sym = +b.dataset.i; Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); drawDemo(); };
+    $("#wIn").oninput = function () { resetDemo(); S.W = +this.value; $("#code").innerHTML = codeHTML(); drawDemo(); };
+    $("#codeTabs").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; S.tab = +b.dataset.i; Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); $("#code").innerHTML = codeHTML(); };
+    $("#streamBtn").onclick = startStream;
+    drawDemo();
+  }
+
+  /* ---------- benchmark ---------- */
+  function fmtMs(v) { return v == null ? U("bench_na") : (v >= 1000 ? (v / 1000).toFixed(2) + " s" : (v >= 10 ? Math.round(v) : v.toFixed(1)) + " ms"); }
+  function renderBench() {
+    var B = D.bench, box = $("#benchBox"); if (!box) return;
+    var M0 = B.meta || {};
+    if (B.is_sample) {
+      box.innerHTML = '<div class="banner warn">⚠ ' + esc(U("bench_plan").replace("{script}", D.script)) + "</div>" +
+        "<table><thead><tr><th>" + esc(U("bench_test")) + "</th><th>" + esc(U("bench_what")) + "</th><th>" + esc(U("bench_status")) + "</th></tr></thead><tbody>" +
+        B.tests.map(function (x) { return "<tr><td><b>" + esc(t(D.bench_tests[x.id] || x.id)) + "</b></td><td>" + esc(t(D.bench_desc[x.id] || "")) + '</td><td><span class="pend">' + esc(U("bench_pending")) + "</span></td></tr>"; }).join("") +
+        '</tbody></table><div class="bmeta">' + esc(U("bench_method").split("{rows}").join(Number(M0.rows || 0).toLocaleString()).replace("{symbols}", M0.symbols)) + "</div>";
+      return;
+    }
+    var h = "";
+    h += '<div class="legend"><span><i style="background:var(--s1)"></i>DolphinDB</span><span><i style="background:var(--s2)"></i>pandas</span>' +
+      '<span class="sp" style="flex:1"></span><button class="linkbtn" type="button" id="tblBtn">' + esc(S.table ? U("bench_chart") : U("bench_table")) + "</button></div>";
+    var rows = B.tests.map(function (x) {
+      var name = t(D.bench_tests[x.id] || x.id), d = x.dolphindb_ms, p = x.pandas_ms, mx = Math.max(d || 0, p || 0) || 1;
+      var sp = d && p ? (p / d) : null;
+      return { name: name, d: d, p: p, mx: mx, sp: sp };
+    });
+    if (S.table) {
+      h += "<table><thead><tr><th>" + esc(U("bench_test")) + '</th><th class="n">DolphinDB</th><th class="n">pandas</th><th class="n">' + esc(U("bench_speedup")) + "</th></tr></thead><tbody>" +
+        rows.map(function (r) { return "<tr><td>" + esc(r.name) + '</td><td class="n">' + fmtMs(r.d) + '</td><td class="n">' + fmtMs(r.p) + '</td><td class="n">' + (r.sp ? r.sp.toFixed(1) + "×" : "–") + "</td></tr>"; }).join("") + "</tbody></table>";
+    } else {
+      h += "<div>" + rows.map(function (r) {
+        var bar = function (v, c, who) { return '<div class="bline"><div class="bar" style="width:' + (v ? Math.max(0.6, v / r.mx * 78) : 0) + "%;background:var(" + c + ')" data-tip="' + esc(r.name + "|" + who + "|" + fmtMs(v)) + '"></div><span>' + fmtMs(v) + "</span></div>"; };
+        return '<div class="brow"><div class="bname">' + esc(r.name) + (r.sp ? "<small>DolphinDB " + esc(U("bench_faster").replace("{x}", r.sp.toFixed(1))) + "</small>" : "") + "</div>" +
+          '<div class="bars">' + bar(r.d, "--s1", "DolphinDB") + bar(r.p, "--s2", "pandas") + "</div></div>";
+      }).join("") + "</div>";
+    }
+    var M = B.meta || {};
+    h += '<div class="bmeta">' + esc(U("bench_rows")) + " " + Number(M.rows || 0).toLocaleString() + " · " + esc(U("bench_symbols")) + " " + esc(M.symbols) +
+      " · " + esc(U("bench_meta")) + "：" + esc(M.env) + " · " + esc(U("bench_date")) + " " + esc(M.date) + "<br>" + esc(U("bench_caveat")) + "</div>";
+    box.innerHTML = h;
+    $("#tblBtn").onclick = function () { S.table = !S.table; renderBench(); };
+    Array.prototype.forEach.call(box.querySelectorAll(".bar"), function (b) {
+      var p = b.dataset.tip.split("|");
+      var f = function (e) { var col = getComputedStyle(b).backgroundColor; showTip("<b>" + esc(p[0]) + '</b><div><i style="background:' + col + '"></i>' + esc(p[1]) + '<span class="tv">' + esc(p[2]) + "</span></div>", e.clientX, e.clientY); };
+      b.parentNode.addEventListener("pointermove", f); b.parentNode.addEventListener("pointerdown", f); b.parentNode.addEventListener("pointerleave", hideTip);
+    });
+  }
+
+  /* ---------- experience, skills, contact ---------- */
+  function renderExp() {
+    var P = D.profile;
+    var items = P.experience.map(function (x) {
+      var kind = x.kind === "gap" ? "gap" : x.kind === "edu" ? "edu" : "work";
+      var badge = kind === "gap" ? '<span class="badge">' + esc(U("exp_gap")) + "</span>" : kind === "edu" ? '<span class="badge">' + esc(U("exp_edu")) + "</span>" : "";
+      return '<div class="tl-row ' + kind + '"><div class="tl-per">' + esc(t(x.period)) + '</div><div class="tl-rail"><span class="tl-dot"></span></div>' +
+        '<div class="card tl-card"><div class="per-m">' + esc(t(x.period)) + "</div><h3>" + esc(t(x.role)) + badge + '</h3><div class="org">' + esc(t(x.org)) + "</div>" +
+        (x.points.length ? "<ul>" + x.points.map(function (p) { return "<li>" + esc(t(p)) + "</li>"; }).join("") + "</ul>" : "") +
+        (x.caps && x.caps.length ? '<ul class="caps">' + x.caps.map(function (c) { return "<li>" + esc(t(c)) + "</li>"; }).join("") + "</ul>" : "") + "</div></div>";
+    }).join("");
+    var skills = P.skills.map(function (g) { return '<div class="card skill"><h3>' + esc(t(g.group)) + '</h3><ul class="chips">' + g.items.map(function (s) { return '<li class="chip">' + esc(t(s)) + "</li>"; }).join("") + "</ul></div>"; }).join("");
+    $("#expBox").innerHTML = "<h2>" + esc(U("exp_title")) + '</h2><p class="sub">' + esc(U("exp_sub")) + '</p><div class="tl">' + items +
+      '</div><h2 style="margin-top:36px">' + esc(U("skills_title")) + '</h2><p class="sub"></p><div class="skills">' + skills + "</div>";
+  }
+  function renderContact() {
+    $("#contactBox").innerHTML = '<div class="card contact"><h2>' + esc(U("contact_title")) + '</h2><p class="sub" style="margin:8px auto 18px">' + esc(U("contact_sub")) + '</p><div class="ctas">' + ctas() + "</div></div>";
+  }
+
+  /* ---------- contact card (modal) ---------- */
+  var lastFocus = null;
+  function vrow(k, v, copyVal, href) {
+    var val = href ? '<a class="v" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(v) + "</a>" : '<span class="v">' + esc(v) + "</span>";
+    return '<div class="vrow"><span class="k">' + esc(k) + "</span>" + val + (copyVal ? '<button type="button" data-copy="' + esc(copyVal) + '">' + esc(U("copy")) + "</button>" : "") + "</div>";
+  }
+  function openCard() {
+    var P = D.profile, name = t(P.name) || "", m = $("#cardModal");
+    var ini = name.replace(/[\[\]\s]/g, "").charAt(0) || "·";
+    var av = P.avatar ? '<img class="avatar" src="' + esc(P.avatar) + '" alt="' + esc(name) + '">' : '<div class="avatar ini" aria-hidden="true">' + esc(ini) + "</div>";
+    var rows = "", qrs = "";
+    if (P.email) rows += vrow(U("card_email"), P.email, P.email, "mailto:" + P.email);
+    if (P.wechat_qr) qrs = '<figure><img class="qrimg" src="' + esc(P.wechat_qr) + '" alt="WeChat QR"><figcaption>' + esc(U("qr_cap")) + "</figcaption></figure>";
+    m.innerHTML = '<div class="card vcard"><button class="vclose" type="button" aria-label="' + esc(U("close")) + '">×</button>' + av +
+      "<h3>" + esc(name) + '</h3><div class="vt">' + esc(t(P.title)) + "</div>" + rows + (qrs ? '<div class="qrs">' + qrs + "</div>" : "") +
+      '<div class="vhint">' + esc(U("card_hint")) + "</div></div>";
+    var img = m.querySelector("img.avatar");
+    if (img) img.onerror = function () { var d = document.createElement("div"); d.className = "avatar ini"; d.textContent = ini; img.replaceWith(d); };
+    var qimg = m.querySelector("img.qrimg");
+    if (qimg) qimg.onerror = function () { var d = document.createElement("div"); d.className = "qrph"; d.textContent = U("qr_missing"); qimg.replaceWith(d); };
+    lastFocus = document.activeElement;
+    m.classList.add("on"); document.body.style.overflow = "hidden";
+    m.querySelector(".vclose").focus();
+  }
+  function closeCard() {
+    var m = $("#cardModal"); if (!m.classList.contains("on")) return;
+    m.classList.remove("on"); document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function copyText(txt, btn) {
+    var done = function () { btn.textContent = U("copied"); btn.classList.add("ok"); setTimeout(function () { btn.textContent = U("copy"); btn.classList.remove("ok"); }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); }); }
+    else { fallbackCopy(txt); done(); }
+  }
+  function fallbackCopy(txt) { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-card]")) { e.preventDefault(); openCard(); return; }
+    var m = $("#cardModal");
+    if (!m.classList.contains("on")) return;
+    var cb = e.target.closest("[data-copy]"); if (cb) { copyText(cb.getAttribute("data-copy"), cb); return; }
+    if (e.target === m || e.target.closest(".vclose")) closeCard();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCard(); });
+
+  function renderAll() { renderChrome(); renderHero(); renderWhy(); renderRoadshow(); renderExp(); renderContact(); }
+
+  $("#langBtn").onclick = function () { lang = lang === "zh" ? "en" : "zh"; try { localStorage.setItem("pf-lang", lang); } catch (e) {} stopStream(); renderAll(); };
+  $("#themeBtn").onclick = function () {
+    var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", cur); try { localStorage.setItem("pf-theme", cur); } catch (e) {}
+  };
+  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if ($("#demoChart")) drawDemo(); }, 120); });
+  window.addEventListener("scroll", hideTip, { passive: true });
+  renderAll();
+
+  /* ---------- nav highlight & reveal on scroll ---------- */
+  if ("IntersectionObserver" in window) {
+    var secs = ["why", "roadshow", "experience", "contact"].map(function (id) { return document.getElementById(id); });
+    var navIO = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) curSec = en.target.id; });
+      Array.prototype.forEach.call(document.querySelectorAll(".nav a"), function (a) { a.classList.toggle("on", a.dataset.sec === curSec); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    secs.forEach(function (el) { navIO.observe(el); });
+    var revIO = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); revIO.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    secs.forEach(function (el) { var w = el.querySelector(".wrap"); w.classList.add("reveal"); revIO.observe(w); });
+    setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (w) { w.classList.add("in"); }); }, 1500);  // 兜底：确保内容一定可见
+  }
+  if (location.hash === "#card") openCard();   // 链接末尾加 #card 可直接打开联系卡片
+})();
+</script>
+</body>
+</html>
